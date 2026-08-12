@@ -40,7 +40,7 @@ class FrameTracker {
 
     final recentFrames =
         _frameHistory.where((f) => f.timestamp.isAfter(cutoff)).length;
-    return recentFrames.toDouble().clamp(0, 120);
+    return recentFrames.toDouble().clamp(0, 500);
   }
 
   /// Average build time across recent frames.
@@ -111,13 +111,13 @@ class FrameTracker {
       if (frame.timestamp.difference(bucketStart).inMilliseconds < 500) {
         countInBucket++;
       } else {
-        result.add((countInBucket * 2).toDouble().clamp(0, 120));
+        result.add((countInBucket * 2).toDouble().clamp(0, 500));
         bucketStart = frame.timestamp;
         countInBucket = 1;
       }
     }
     if (countInBucket > 0) {
-      result.add((countInBucket * 2).toDouble().clamp(0, 120));
+      result.add((countInBucket * 2).toDouble().clamp(0, 500));
     }
 
     return result;
